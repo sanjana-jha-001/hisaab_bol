@@ -1,0 +1,24 @@
+services:
+  backend:
+    build: ./backend
+    container_name: hisaab-bol-api
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: sqlite:////data/hisaab_bol.db
+      FRONTEND_ORIGIN: http://localhost:5173
+    volumes:
+      - hisaab_data:/data
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: hisaab-bol-web
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  hisaab_data:
